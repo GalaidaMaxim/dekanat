@@ -103,7 +103,7 @@ export const CreateStatemntDocument = () => {
           course: cource,
           semester,
           subject: subjectID,
-          facultet,
+          facultet: facultet ? facultet : null,
           remoteType,
           code: number,
           users: selectedUsers.map((item) => item._id),
@@ -169,7 +169,7 @@ export const CreateStatemntDocument = () => {
 
         <Box marginTop={2} display={"flex"} justifyContent={"space-between"}>
           <Box width={"47%"}>
-            <FacultetSelector />
+            <FacultetSelector disabled={level === "молодший бакалавр"} />
           </Box>
           <Box width={"47%"}>
             <RemoteTypeSelector />

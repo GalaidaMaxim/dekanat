@@ -33,7 +33,7 @@ const StatmentSchema = new Schema({
   facultet: {
     type: Schema.Types.ObjectId,
     ref: "facultet",
-    require: true,
+    default: null,
   },
   remoteType: {
     type: String,

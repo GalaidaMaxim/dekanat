@@ -5,7 +5,7 @@ import { useFacultet } from "../redux/selector";
 import { useDispatch } from "react-redux";
 import { setFacultet } from "../redux/slices";
 
-export const FacultetSelector = () => {
+export const FacultetSelector = ({ disabled }) => {
   const [deps, setDeps] = useState([]);
   const facultet = useFacultet();
   const dispatch = useDispatch();
@@ -22,7 +22,7 @@ export const FacultetSelector = () => {
     dispatch(setFacultet(event.target.value));
   };
   return (
-    <FormControl fullWidth>
+    <FormControl disabled={disabled} fullWidth>
       <InputLabel>Факультет</InputLabel>
       <Select value={facultet} onChange={handleDep} label="Факультет">
         {deps.map((item) => (

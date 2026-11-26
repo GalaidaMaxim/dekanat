@@ -205,17 +205,21 @@ export const StatmentView = () => {
             <TableCell sx={{ fontWeight: 600 }}>Номер</TableCell>
             <TableCell>{statment?.code}</TableCell>
           </TableRow>
-          <TableRow>
-            <TableCell sx={{ fontWeight: 600 }}>Факультет</TableCell>
-            <TableCell>{statment?.facultet.name}</TableCell>
-          </TableRow>
+          {statment?.facultet && (
+            <TableRow>
+              <TableCell sx={{ fontWeight: 600 }}>Факультет</TableCell>
+              <TableCell>{statment?.facultet?.name}</TableCell>
+            </TableRow>
+          )}
           <TableRow>
             <TableCell sx={{ fontWeight: 600 }}>Освітній ступінь</TableCell>
             <TableCell>{statment?.educationPlan.level}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell sx={{ fontWeight: 600 }}>Профілізація</TableCell>
-            <TableCell>{statment?.department.fullName}</TableCell>
+            <TableCell>
+              {statment?.department.fullName || statment?.department.name}
+            </TableCell>
           </TableRow>
           <TableRow>
             <TableCell sx={{ fontWeight: 600 }}>Курс</TableCell>

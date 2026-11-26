@@ -52,8 +52,9 @@ module.exports = async (
     path.resolve(__dirname, "templates", "statmenTemplate.docx"),
     "binary",
   );
-  fc = (await Facultet.findById(facultet)).name.toUpperCase();
-  rtp = remoteType === "online" ? "ЗАОЧНЕ ВІДДІЛЕННЯ" : "ДЕННЕ ВІДДІЛЕННЯ";
+  const fc = (await Facultet.findById(facultet)).name.toUpperCase();
+  const rtp =
+    remoteType === "online" ? "ЗАОЧНЕ ВІДДІЛЕННЯ" : "ДЕННЕ ВІДДІЛЕННЯ";
   OOP = (await Departments.findById(OOP)).fullName;
   OOP = capitalizeFirstLetter(OOP);
   subject = await Subjects.findById(subject);
