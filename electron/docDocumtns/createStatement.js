@@ -48,14 +48,28 @@ module.exports = async (
   },
 ) => {
   // Load the docx file as binary content
+  console.log("Here0");
+
   const content = fs.readFileSync(
     path.resolve(__dirname, "templates", "statmenTemplate.docx"),
     "binary",
   );
-  const fc = (await Facultet.findById(facultet)).name.toUpperCase();
+
+  const contentColedge = fs.readFileSync(
+    path.resolve(__dirname, "templates", "statmentTemplateColdge.docx"),
+    "binary",
+  );
+
+  console.log("Here1");
+
+  const fc =
+    OS !== "молодший бакалавр"
+      ? (await Facultet.findById(facultet)).name.toUpperCase()
+      : "";
   const rtp =
     remoteType === "online" ? "ЗАОЧНЕ ВІДДІЛЕННЯ" : "ДЕННЕ ВІДДІЛЕННЯ";
-  OOP = (await Departments.findById(OOP)).fullName;
+  OOP = await Departments.findById(OOP);
+  OOP = OOP.fullName || OOP.name;
   OOP = capitalizeFirstLetter(OOP);
   subject = await Subjects.findById(subject);
 
@@ -75,11 +89,13 @@ module.exports = async (
       break;
   }
 
-  const zip = new PizZip(content);
+  const zip = new PizZip(OS === "молодший бакалавр" ? contentColedge : content);
   const doc = new Docxtemplater(zip, {
     paragraphLoop: true,
     linebreaks: true,
   });
+
+  console.log("Here2");
 
   students = students.map((item, index) => {
     if (item.foreigner) {
@@ -97,7 +113,7 @@ module.exports = async (
       ECTS = "";
       mark = mark === "Незараховано" ? "Не зараховано" : mark; //це костиль
     } else {
-      national = intToNational(Number.parseInt(mark));
+      national = intToNational(Number.parseInt(mark), OS);
       ECTS = intToABC(Number.parseInt(mark));
     }
     if (!mark) {
@@ -113,6 +129,8 @@ module.exports = async (
       s: index + 1,
     };
   });
+
+  console.log("Here3");
 
   doc.render({
     OS,

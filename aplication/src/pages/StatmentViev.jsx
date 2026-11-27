@@ -105,7 +105,7 @@ export const StatmentView = () => {
               )
               .join(", "),
             decan: statment.decan,
-            facultet: statment.facultet._id,
+            facultet: statment.facultet?._id,
             remoteType: statment.remoteType,
             number: statment.code,
             year: statment.year,
