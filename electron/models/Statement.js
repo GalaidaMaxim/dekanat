@@ -8,7 +8,7 @@ const StatmentSchema = new Schema({
   },
   level: {
     type: String,
-    enum: ["бакалавр", "магістр", "молодший бакалавр"],
+    enum: ["бакалавр", "магістр", "молодший бакалавр", "аспірант"],
     default: "бакалавр",
   },
   educationPlan: {

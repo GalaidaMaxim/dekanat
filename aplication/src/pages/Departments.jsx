@@ -89,6 +89,22 @@ export const Departments = () => {
             ))}
         </StyledButtonList>
       </Box>
+      <Box>
+        <h2>Асрірант</h2>
+        <StyledButtonList>
+          {deps
+            .filter((item) => item.level === "бакалавр")
+            .map((item) => (
+              <Button
+                variant="contained"
+                key={item.name}
+                onClick={() => navigate(`/students/${item._id}/аспірант`)}
+              >
+                {item.fullName}
+              </Button>
+            ))}
+        </StyledButtonList>
+      </Box>
     </Box>
   );
 };

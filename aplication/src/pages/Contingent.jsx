@@ -24,6 +24,11 @@ export const Contingent = () => {
     <Box>
       <h1>Звіт контингенту</h1>
       <ContingentTable
+        title="молодший бакалавр"
+        students={students.filter((item) => item.level === "молодший бакалавр")}
+        course={[1, 2]}
+      />
+      <ContingentTable
         title="бакалавр"
         students={students.filter((item) => item.level === "бакалавр")}
         course={[1, 2, 3, 4]}
@@ -31,6 +36,11 @@ export const Contingent = () => {
       <ContingentTable
         title="магістр"
         students={students.filter((item) => item.level === "магістр")}
+        course={[1, 2]}
+      />
+      <ContingentTable
+        title="аспірант"
+        students={students.filter((item) => item.level === "аспірант")}
         course={[1, 2]}
       />
     </Box>

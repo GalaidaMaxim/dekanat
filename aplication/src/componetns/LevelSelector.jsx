@@ -12,6 +12,7 @@ export const LevelSelector = ({ level, setLevel }) => {
         <MenuItem value={"молодший бакалавр"}>молодший бакалавр</MenuItem>
         <MenuItem value={"бакалавр"}>бакалавр</MenuItem>
         <MenuItem value={"магістр"}>магістр</MenuItem>
+        <MenuItem value={"аспірант"}>аспірант</MenuItem>
       </Select>
     </FormControl>
   );

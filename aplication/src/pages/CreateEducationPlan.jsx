@@ -18,6 +18,7 @@ import { useDispatch } from "react-redux";
 import { PlanSelector } from "../componetns/PlanSelector";
 import { enableAlertAction, enable, disable } from "../redux/slices";
 import { useNavigate } from "react-router-dom";
+import { LevelSelector } from "../componetns/LevelSelector";
 
 export const CreateEducationPlan = () => {
   const [level, setLevel] = useState("бакалавр");
@@ -118,7 +119,7 @@ export const CreateEducationPlan = () => {
                         title: "Видалити навчальний план?",
                         discription:
                           "предмети, що були пов'язані з цим навчальним планом будуть видалені",
-                      })
+                      }),
                     );
                   }}
                   color="error"
@@ -142,18 +143,7 @@ export const CreateEducationPlan = () => {
           />
         </Box>
         <Box marginBottom={2} width={300} marginTop={2}>
-          <FormControl fullWidth>
-            <InputLabel>ОС</InputLabel>
-            <Select
-              value={level}
-              onChange={(event) => setLevel(event.target.value)}
-              label="ОС"
-            >
-              <MenuItem value={"молодший бакалавр"}>молодший бакалавр</MenuItem>
-              <MenuItem value={"бакалавр"}>бакалавр</MenuItem>
-              <MenuItem value={"магістр"}>магістр</MenuItem>
-            </Select>
-          </FormControl>
+          <LevelSelector level={level} setLevel={setLevel} />
         </Box>
         <Box>
           <h3>Навчальний план для копіювання предметів</h3>

@@ -20,6 +20,7 @@ import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { show, enable, disable } from "../redux/slices";
 import { DepartmentSelector } from "../componetns/DepartmentSelector";
+import { LevelSelector } from "../componetns/LevelSelector";
 
 const createSemesters = (include = false, assessmentType = 2) => {
   return { include, assessmentType };
@@ -243,18 +244,7 @@ export const CreateSubject = () => {
       </Box>
 
       <Box width={"300px"} marginTop={2}>
-        <FormControl fullWidth>
-          <InputLabel>ОС</InputLabel>
-          <Select
-            value={level}
-            onChange={(event) => setLevel(event.target.value)}
-            label="ОС"
-          >
-            <MenuItem value={"молодший бакалавр"}>молодший бакалавр</MenuItem>
-            <MenuItem value={"бакалавр"}>бакалавр</MenuItem>
-            <MenuItem value={"магістр"}>магістр</MenuItem>
-          </Select>
-        </FormControl>
+        <LevelSelector level={level} setLevel={setLevel} />
       </Box>
       <Box marginTop={2}>
         <TextField
