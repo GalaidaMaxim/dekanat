@@ -10,6 +10,8 @@ import {
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { enable, disable, show } from "../redux/slices";
+import { useNavigate } from "react-router-dom";
+
 export const CreateUser = () => {
   const [type, setType] = useState("user");
   const [name, setName] = useState("");
@@ -20,6 +22,7 @@ export const CreateUser = () => {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const createUser = async () => {
     dispatch(enable());
@@ -108,6 +111,11 @@ export const CreateUser = () => {
         >
           Створити
         </Button>
+        <Box sx={{ marginTop: 2 }}>
+          <Button onClick={() => navigate("/userList")} variant="contained">
+            Список користувачів
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

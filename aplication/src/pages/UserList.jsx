@@ -9,6 +9,7 @@ import {
   TextField,
   Select,
   MenuItem,
+  Button,
 } from "@mui/material";
 import { useDispatch } from "react-redux";
 import { enable, disable } from "../redux/slices";
@@ -19,12 +20,15 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import KeyIcon from "@mui/icons-material/Key";
 import { ChangePasswordModal } from "../componetns/ChangePasswordModal";
+import { useNavigate } from "react-router-dom";
 
 export const UserList = () => {
   const [users, setUsers] = useState([]);
   const dispatch = useDispatch();
   const [edit, setEdit] = useState([]);
   const [editPasswordUser, setEditPasswordUser] = useState(null);
+  const [filter, setFilter] = useState("");
+  const navigate = useNavigate();
 
   const chageEdit = (index) => {
     setEdit((prev) => {
@@ -36,7 +40,7 @@ export const UserList = () => {
 
   const saveChages = async (
     id,
-    { name, sername, secondName, login, premissions }
+    { name, sername, secondName, login, premissions },
   ) => {
     dispatch(enable());
     await inwokeMain({
@@ -75,11 +79,30 @@ export const UserList = () => {
       setEdit(users.map((item) => false));
     })();
   }, [dispatch]);
+
+  const filteredUsers = users.filter(
+    (item) =>
+      item.name?.includes(filter) ||
+      item.secondName?.includes(filter) ||
+      item.sername?.includes(filter),
+  );
+
   return (
     <Box>
       <h1>Адміністрування користувачів</h1>
       <Box>
-        <Table>
+        <TextField
+          name="Пошук"
+          label="Пошук"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+        />
+        <Box marginTop={2}>
+          <Button onClick={() => navigate("/create_user")} variant="contained">
+            Додати користувача
+          </Button>
+        </Box>
+        <Table style={{ marginTop: 2 }}>
           <TableHead>
             <TableRow>
               <TableCell>Користувач</TableCell>
@@ -91,7 +114,7 @@ export const UserList = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {users.map((user, index) => (
+            {filteredUsers.map((user, index) => (
               <TableRow key={user._id}>
                 <TableCell width={"200px"}>
                   <Box display={"flex"}>
