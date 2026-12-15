@@ -7,7 +7,10 @@ module.exports = async ({ login, password }) => {
   if (!user) {
     return null;
   }
-  if (!checkPassword(password, user.password)) {
+  const hash = await checkPassword(password, user.password);
+  console.log(hash);
+
+  if (!hash) {
     return null;
   }
   if (!user.active) {

@@ -12,7 +12,7 @@ export const LaounchWindow = ({ setType }) => {
   const dbConnected = useDBConnected();
   const updated = useUpdated();
   const dispatch = useDispatch();
-  const version = "1.3.6";
+  const version = "1.4.1";
   useEffect(() => {
     if (!dbConnected) {
       return;
@@ -39,6 +39,8 @@ export const LaounchWindow = ({ setType }) => {
     const user = JSON.parse(
       await window.mainApi.invokeMain("loginUser", { login, password }),
     );
+    console.log(user);
+
     if (!user) {
       dispatch(
         show({

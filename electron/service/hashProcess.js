@@ -1,4 +1,4 @@
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 
 const encriptPassword = async (password) => {
   return await bcrypt.hash(password, 10);
@@ -6,6 +6,7 @@ const encriptPassword = async (password) => {
 
 const checkPassword = async (password, hash) => {
   const result = bcrypt.compareSync(password, hash);
+
   return result;
 };
 

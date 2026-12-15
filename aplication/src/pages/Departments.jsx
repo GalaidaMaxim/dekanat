@@ -90,7 +90,7 @@ export const Departments = () => {
         </StyledButtonList>
       </Box>
       <Box>
-        <h2>Асрірант</h2>
+        <h2>Аспірант</h2>
         <StyledButtonList>
           {deps
             .filter((item) => item.level === "бакалавр")
