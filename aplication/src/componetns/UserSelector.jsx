@@ -51,7 +51,7 @@ export const UserSelector = ({ setUser = () => {} }) => {
       id="controllable-states-demo1"
       options={users}
       getOptionLabel={(option) =>
-        `${option.sername || " "} ${option.name || " "}`
+        `${option.sername || " "} ${option.name || " "} ${option.secondName}`
       }
       sx={{ width: 300 }}
       renderInput={(params) => {

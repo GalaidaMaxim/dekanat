@@ -18,6 +18,8 @@ import { CourseSelector } from "../componetns/CourseSelector";
 import { useForeigner } from "../redux/selector";
 import { ForeignerSelector } from "../componetns/foreignerSelector";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
+import { useDispatch } from "react-redux";
+import { enable, disable } from "../redux/slices";
 
 export const StudentList = () => {
   const { id, level } = useParams();
@@ -27,28 +29,29 @@ export const StudentList = () => {
   const [department, setDepartment] = useState({});
   const course = useCource();
   const foreigner = useForeigner();
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    window.mainApi.invokeMain("getStudentByDepartment", id).then((result) => {
-      let students = JSON.parse(result);
-      if (!students) {
-        return;
-      }
-      if (course !== "Всі") {
-        students = students.filter((item) => item.course === course);
-      }
-      if (level !== "Всі") {
-        students = students.filter((item) => item.level === level);
-      }
+    dispatch(enable());
+    window.mainApi
+      .invokeMain("getStudentByDepartment", { depID: id, level, course })
+      .then((result) => {
+        let students = JSON.parse(result);
+        if (!students) {
+          return;
+        }
 
-      students.sort((a, b) => a.sername.localeCompare(b.sername));
-      setStudents(students.filter((item) => item.foreigner === foreigner));
-    });
+        students.sort((a, b) => a.sername.localeCompare(b.sername));
+        setStudents(students.filter((item) => item.foreigner === foreigner));
+      })
+      .finally(() => {
+        dispatch(disable());
+      });
     window.mainApi.invokeMain("getDeparments", { id }).then((result) => {
       console.log(id);
       setDepartment(JSON.parse(result));
     });
-  }, [id, course, level, foreigner]);
+  }, [id, course, level, foreigner, dispatch]);
 
   return (
     <Box>

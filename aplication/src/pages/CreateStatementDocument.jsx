@@ -70,6 +70,7 @@ export const CreateStatemntDocument = () => {
         educationPlan: planID,
         course: cource,
         status: "навчається",
+        remoteType,
       })
       .then((result) => {
         const data = JSON.parse(result);
@@ -90,7 +91,16 @@ export const CreateStatemntDocument = () => {
       .finally(() => {
         dispatch(disable());
       });
-  }, [level, planID, depID, cource, subjectID, dispatch, foreginer]);
+  }, [
+    level,
+    planID,
+    depID,
+    cource,
+    subjectID,
+    dispatch,
+    foreginer,
+    remoteType,
+  ]);
 
   const createSatement = async () => {
     dispatch(enable());

@@ -52,6 +52,7 @@ export const StatmentView = () => {
         department: statment.department._id,
         educationPlan: statment.educationPlan._id,
         course: statment.course,
+        remoteType: statment.remoteType,
         status: "навчається",
       })
       .then((result) => {
@@ -241,7 +242,7 @@ export const StatmentView = () => {
                   <Typography
                     key={item.id}
                     variant="span"
-                  >{`${item.sername} ${item.name}`}</Typography>
+                  >{`${item.sername} ${item.name} ${item.secondName}`}</Typography>
                 ))}
                 <Button onClick={() => setTeacherModal(true)}>Змінити</Button>
               </Box>

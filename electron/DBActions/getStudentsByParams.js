@@ -6,6 +6,7 @@ module.exports = async ({
   educationPlan,
   course = "1",
   status = "навчається",
+  remoteType,
 }) => {
   try {
     const students = await Students.find({
@@ -14,6 +15,7 @@ module.exports = async ({
       educationPlan,
       course: Number.parseInt(course),
       status,
+      ...(remoteType && { remoteType }),
     });
     console.log({
       level,

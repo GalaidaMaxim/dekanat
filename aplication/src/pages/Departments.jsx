@@ -49,7 +49,9 @@ export const Departments = () => {
                 variant="contained"
                 key={item.name}
                 onClick={() =>
-                  navigate(`/students/${item._id}/молодший бакалавр`)
+                  navigate(`/students/${item._id}/молодший бакалавр`, {
+                    state: { name: item.name },
+                  })
                 }
               >
                 {item.name}
@@ -66,7 +68,11 @@ export const Departments = () => {
               <Button
                 variant="contained"
                 key={item.name}
-                onClick={() => navigate(`/students/${item._id}/бакалавр`)}
+                onClick={() =>
+                  navigate(`/students/${item._id}/бакалавр`, {
+                    state: { name: item.name },
+                  })
+                }
               >
                 {item.fullName}
               </Button>
@@ -82,7 +88,11 @@ export const Departments = () => {
               <Button
                 variant="contained"
                 key={item.name}
-                onClick={() => navigate(`/students/${item._id}/магістр`)}
+                onClick={() =>
+                  navigate(`/students/${item._id}/магістр`, {
+                    state: { name: item.name },
+                  })
+                }
               >
                 {item.fullName}
               </Button>
@@ -98,7 +108,11 @@ export const Departments = () => {
               <Button
                 variant="contained"
                 key={item.name}
-                onClick={() => navigate(`/students/${item._id}/аспірант`)}
+                onClick={() =>
+                  navigate(`/students/${item._id}/аспірант`, {
+                    state: { name: item.name },
+                  })
+                }
               >
                 {item.fullName}
               </Button>

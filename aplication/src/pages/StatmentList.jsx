@@ -21,6 +21,7 @@ import { useCource } from "../redux/selector";
 import CloseIcon from "@mui/icons-material/Close";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import { useLocation } from "react-router-dom";
+import { getColor, getFontColor } from "../serivce/statmentColors";
 
 export const StatmentList = () => {
   const navigate = useNavigate();
@@ -114,7 +115,7 @@ export const StatmentList = () => {
           <TableBody>
             {statmets.map((item) => (
               <TableRow
-                sx={{ backgroundColor: item.complited ? "#00FF00" : "#FFFFFF" }}
+                sx={{ backgroundColor: getColor(item.complitedVar) }}
                 key={item._id}
               >
                 <TableCell>{item.code}</TableCell>

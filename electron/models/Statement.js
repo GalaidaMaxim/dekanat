@@ -69,6 +69,10 @@ const StatmentSchema = new Schema({
     type: Boolean,
     default: false,
   },
+  complitedVar: {
+    type: Number,
+    default: 0,
+  },
 });
 
 module.exports = model("statment", StatmentSchema);
