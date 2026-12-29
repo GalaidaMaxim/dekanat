@@ -16,6 +16,7 @@ import { IoReturnDownBackOutline } from "react-icons/io5";
 import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { inwokeMain } from "../serivce/inwokeMain";
 
 export const FillStatment = () => {
   const location = useLocation();
@@ -40,7 +41,23 @@ export const FillStatment = () => {
 
   const patchStatmentCount = async () => {
     const count = updateCount();
-    console.log(count);
+    try {
+      let complitedVar = 0;
+      if (count === 0) {
+        complitedVar = 0;
+      } else if (count === students.length) {
+        complitedVar = 2;
+      } else if (count < students.length) {
+        complitedVar = 1;
+      }
+
+      await inwokeMain({
+        command: "updateStatment",
+        options: { id: location.state.statment._id, info: { complitedVar } },
+      });
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   useEffect(() => {
@@ -67,7 +84,7 @@ export const FillStatment = () => {
           arr[index] = JSON.parse(result);
           return arr;
         });
-        console.log(JSON.parse(result));
+
         await patchStatmentCount();
       } catch (err) {
         console.log(err);
@@ -94,21 +111,20 @@ export const FillStatment = () => {
       ].mark = event.target.value;
       console.log(event.target.value);
 
-      window.mainApi
-        .invokeMain("updateStudent", {
-          id: students[index]._id,
-          info: {
-            subjects: students[index].subjects,
-          },
-        })
-        .then((result) => {
-          setStudents((prev) => {
-            const arr = JSON.parse(JSON.stringify(prev));
-            arr[index] = JSON.parse(result);
-            return arr;
-          });
-          console.log(JSON.parse(result));
-        });
+      const result = await window.mainApi.invokeMain("updateStudent", {
+        id: students[index]._id,
+        info: {
+          subjects: students[index].subjects,
+        },
+      });
+
+      setStudents((prev) => {
+        const arr = JSON.parse(JSON.stringify(prev));
+        arr[index] = JSON.parse(result);
+        return arr;
+      });
+
+      await patchStatmentCount();
     };
   };
 
@@ -121,21 +137,20 @@ export const FillStatment = () => {
         semester - 1
       ].reDelivery;
 
-      window.mainApi
-        .invokeMain("updateStudent", {
-          id: students[index]._id,
-          info: {
-            subjects: obj.subjects,
-          },
-        })
-        .then((result) => {
-          setStudents((prev) => {
-            const arr = JSON.parse(JSON.stringify(prev));
-            arr[index] = JSON.parse(result);
-            return arr;
-          });
-          console.log(JSON.parse(result));
-        });
+      const result = await window.mainApi.invokeMain("updateStudent", {
+        id: students[index]._id,
+        info: {
+          subjects: obj.subjects,
+        },
+      });
+
+      setStudents((prev) => {
+        const arr = JSON.parse(JSON.stringify(prev));
+        arr[index] = JSON.parse(result);
+        return arr;
+      });
+
+      await patchStatmentCount();
     };
   };
 

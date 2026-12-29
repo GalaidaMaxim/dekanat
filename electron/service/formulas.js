@@ -19,7 +19,7 @@ const intToABC = (num) => {
 };
 
 const intToNational = (num, level = "бакалавр") => {
-  if (level === "бакалавр" || level === "магістр") {
+  if (level === "бакалавр" || level === "магістр" || level === "аспірант") {
     if (num >= 90) {
       return "Відмінно";
     } else if (num >= 82) {
