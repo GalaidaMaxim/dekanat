@@ -33,25 +33,25 @@ export const CreateTotalMartReport = () => {
     const sesioTypeBool = sesionType === "Літня" ? true : false;
     (async () => {
       dispatch(enable());
+      console.log(depID, level);
       let studentsRes = await window.mainApi.invokeMain(
         "getStudentByDepartment",
-        depID
+        { depID, level },
       );
+
       studentsRes = JSON.parse(studentsRes);
       if (!studentsRes) {
         return;
       }
+
       studentsRes = studentsRes.filter(
         (student) =>
           !student.contract &&
           student.foreigner === foreigner &&
-          student.level === level
+          student.level === level,
       );
-      console.log(sesioTypeBool, sesionType);
 
       if (sesioTypeBool) {
-        console.log("here");
-
         studentsRes = studentsRes.filter((student) => student.course !== 4);
       }
       studentsRes.sort((a, b) => a.course - b.course);
@@ -71,7 +71,7 @@ export const CreateTotalMartReport = () => {
         mark: calculateWithRedelivery(
           student.subjects,
           getSemester(student, sesionType),
-          student.contract
+          student.contract,
         ),
       };
     });
@@ -112,7 +112,7 @@ export const CreateTotalMartReport = () => {
                   {calculateWithRedelivery(
                     student.subjects,
                     getSemester(student, sesionType),
-                    student.contract
+                    student.contract,
                   )}
                 </TableCell>
               </TableRow>

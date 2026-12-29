@@ -5,6 +5,8 @@ import {
   TableRow,
   TableBody,
   TableContainer,
+  Box,
+  Typography,
 } from "@mui/material";
 import styled from "@emotion/styled";
 import { Fragment } from "react";
@@ -47,6 +49,21 @@ const OrangeCell = styled(StyledTableCell)`
 `;
 
 export const SummaryReport = ({ students, subjects, semester }) => {
+  let marks = [];
+  students.forEach((item) => {
+    const mark = calculateAvarage(item.subjects, semester, item.contract);
+    if (mark === "Прездача") {
+      return;
+    }
+    marks.push(Number.parseFloat(mark));
+  });
+
+  let courseMarkCount = (marks = []) => {
+    let result = marks.reduce((acc, item) => item + acc, 0) / marks.length;
+    result = Math.round(result * 100) / 100;
+    return result;
+  };
+
   return (
     <>
       <h3>Відомість</h3>
@@ -84,7 +101,7 @@ export const SummaryReport = ({ students, subjects, semester }) => {
                 </StickyCell>
                 {students.map((student) => {
                   const subject = student.subjects.find(
-                    (sub) => sub._id === item._id
+                    (sub) => sub._id === item._id,
                   );
                   if (subject) {
                     const reDelivery =
@@ -145,6 +162,11 @@ export const SummaryReport = ({ students, subjects, semester }) => {
           </TableBody>
         </Table>
       </TableContainer>
+      <Box>
+        <h2>Загальна кількість студентів: {students.length}</h2>
+        <h2>Студенти, що завершили сесію: {marks.length}</h2>
+        <h2>Поточний середній бал курсу: {courseMarkCount(marks)}</h2>
+      </Box>
     </>
   );
 };

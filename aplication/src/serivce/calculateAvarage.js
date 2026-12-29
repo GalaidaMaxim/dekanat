@@ -11,7 +11,7 @@ export const calculateAvarage = (subjectList, semester, contract) => {
         ((item.semesters[semester - 1].assessmentType === 1 &&
           (!item.semesters[semester - 1].mark ||
             item.semesters[semester - 1].mark === "Незараховано")) ||
-          !item.semesters[semester - 1].mark)
+          !item.semesters[semester - 1].mark),
     )
   ) {
     return angryResult;
@@ -41,7 +41,7 @@ export const checkRedelivery = (subjects, semester) => {
         (sub) =>
           sub.semesters[semester - 1].reDelivery ||
           (!sub.semesters[semester - 1].mark &&
-            !sub.semesters[semester - 1].ignore)
+            !sub.semesters[semester - 1].ignore),
       )
   ) {
     return true;
