@@ -14,6 +14,7 @@ export const StudentList = ({ stuents, subjectID, semester }) => {
           <TableCell>№</TableCell>
           <TableCell>Ім'я</TableCell>
           {subjectID && <TableCell>Оцінка</TableCell>}
+          {subjectID && <TableCell>Перездача</TableCell>}
         </TableRow>
       </TableHead>
       <TableBody>
@@ -29,6 +30,16 @@ export const StudentList = ({ stuents, subjectID, semester }) => {
                   ].mark
                 }
               </TableCell>
+            )}
+
+            {subjectID && (
+              <TableCell
+                sx={{
+                  backgroundColor:
+                    item.subjects.find((sub) => sub._id === subjectID)
+                      .semesters[semester - 1].reDelivery && "red",
+                }}
+              ></TableCell>
             )}
           </TableRow>
         ))}
