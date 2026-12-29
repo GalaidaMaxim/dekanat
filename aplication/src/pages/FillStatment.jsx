@@ -24,8 +24,24 @@ export const FillStatment = () => {
   const [students, setStudents] = useState([]);
 
   const subject = location.state.students[0].subjects.find(
-    (item) => item._id === subjectID
+    (item) => item._id === subjectID,
   );
+
+  const updateCount = () => {
+    const count = students.filter((student) => {
+      const semesterFinded = student.subjects.find(
+        (item) => item._id.toString() === subjectID.toString(),
+      )?.semesters[semester - 1];
+
+      return semesterFinded.mark || semesterFinded.reDelivery;
+    }).length;
+    return count;
+  };
+
+  const patchStatmentCount = async () => {
+    const count = updateCount();
+    console.log(count);
+  };
 
   useEffect(() => {
     setStudents(location.state.students);
@@ -38,21 +54,24 @@ export const FillStatment = () => {
         console.log("not a number");
         return;
       }
-      window.mainApi
-        .invokeMain("updateStudent", {
+      try {
+        const result = await window.mainApi.invokeMain("updateStudent", {
           id: students[index]._id,
           info: {
             subjects: students[index].subjects,
           },
-        })
-        .then((result) => {
-          setStudents((prev) => {
-            const arr = JSON.parse(JSON.stringify(prev));
-            arr[index] = JSON.parse(result);
-            return arr;
-          });
-          console.log(JSON.parse(result));
         });
+
+        setStudents((prev) => {
+          const arr = JSON.parse(JSON.stringify(prev));
+          arr[index] = JSON.parse(result);
+          return arr;
+        });
+        console.log(JSON.parse(result));
+        await patchStatmentCount();
+      } catch (err) {
+        console.log(err);
+      }
     };
   };
 

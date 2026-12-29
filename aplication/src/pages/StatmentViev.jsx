@@ -39,8 +39,6 @@ export const StatmentView = () => {
     })();
   }, [id, dispatch]);
 
-  console.log(statment?.course);
-
   useEffect(() => {
     if (!statment) {
       return;
@@ -155,6 +153,7 @@ export const StatmentView = () => {
         students,
         subjectID: statment.subject._id,
         semester: statment.semester,
+        statment,
       },
     });
   };
