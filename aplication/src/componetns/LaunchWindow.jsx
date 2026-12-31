@@ -12,7 +12,7 @@ export const LaounchWindow = ({ setType }) => {
   const dbConnected = useDBConnected();
   const updated = useUpdated();
   const dispatch = useDispatch();
-  const version = "1.4.4";
+  const version = "1.4.5";
   useEffect(() => {
     if (!dbConnected) {
       return;
