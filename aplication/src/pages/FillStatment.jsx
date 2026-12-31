@@ -64,6 +64,12 @@ export const FillStatment = () => {
     setStudents(location.state.students);
   }, [location.state.students]);
 
+  useEffect(() => {
+    (async () => {
+      await patchStatmentCount();
+    })();
+  }, [students, patchStatmentCount]);
+
   const markInputHandle = (index) => {
     return async (event) => {
       const mark = Number.parseInt(event.target.value);
@@ -84,8 +90,6 @@ export const FillStatment = () => {
           arr[index] = JSON.parse(result);
           return arr;
         });
-
-        await patchStatmentCount();
       } catch (err) {
         console.log(err);
       }
@@ -123,8 +127,6 @@ export const FillStatment = () => {
         arr[index] = JSON.parse(result);
         return arr;
       });
-
-      await patchStatmentCount();
     };
   };
 
@@ -149,8 +151,6 @@ export const FillStatment = () => {
         arr[index] = JSON.parse(result);
         return arr;
       });
-
-      await patchStatmentCount();
     };
   };
 
